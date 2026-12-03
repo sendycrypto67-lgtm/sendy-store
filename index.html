@@ -6,133 +6,392 @@
 <title>Sendy Store - Beli GSuite Premium</title>
 <meta name="description" content="Sendy Store menjual akun GSuite Regular dan Hotmail. Order lewat bot Telegram, bayar QRIS, akun dikirim otomatis.">
 <style>
+  :root {
+    --navy: #0f2a4a;
+    --navy-2: #16406b;
+    --navy-3: #0b2038;
+    --blue: #229ed9;
+    --blue-dark: #1b8ac0;
+    --blue-soft: #e3f2fa;
+    --sage: #2e7d5b;
+    --sage-dark: #256b4e;
+    --sage-bg: #e8f3ee;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --ink: #1c2733;
+    --muted: #52606d;
+    --line: #e2e8f0;
+    --line-soft: #d7e3ee;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1c2733; line-height: 1.6; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 48px; }
-  header.hero { background: #0f2a4a; color: #fff; text-align: center; padding: 28px 16px 24px; }
-  header.hero img { max-width: 100%; width: 560px; border-radius: 12px; display: block; margin: 0 auto 16px; }
-  header.hero h1 { font-size: 26px; line-height: 1.3; }
-  header.hero p { opacity: .9; margin-top: 6px; font-size: 15px; }
-  .cta { display: inline-block; margin-top: 16px; background: #229ed9; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; font-size: 16px; }
-  .cta:hover { background: #1b8ac0; }
-  .order-btn { margin-top: 10px; padding: 8px 20px; font-size: 14px; }
-  section { background: #fff; border-radius: 12px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-  h2 { font-size: 20px; margin-bottom: 12px; }
-  .product { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-  .product:last-child { margin-bottom: 0; }
-  .product h3 { font-size: 17px; }
-  .product p { font-size: 14px; color: #52606d; margin-top: 2px; }
-  .price { font-weight: 700; font-size: 16px; color: #0f2a4a; white-space: nowrap; text-align: right; }
-  .price small { display: block; font-weight: 400; font-size: 12px; color: #52606d; }
-  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 6px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  a { color: var(--blue-dark); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar */
+  .topbar { background: var(--navy-3); color: #fff; position: sticky; top: 0; z-index: 10; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: .2px; white-space: nowrap; }
+  .brand span { display: block; font-size: 11px; font-weight: 600; color: #9fc6e2; letter-spacing: 1.5px; text-transform: uppercase; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; font-size: 16px; text-align: center; border: 0; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn-sm { padding: 9px 18px; font-size: 14px; }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .btn-sage { background: var(--sage); }
+  .btn-sage:hover { background: var(--sage-dark); }
+
+  /* Hero */
+  .hero { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 52px 0 84px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: center; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #a8d8f0; margin-bottom: 14px; }
+  .hero h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: #a8d8f0; }
+  .hero p.lead { margin-top: 14px; font-size: 17px; color: rgba(255,255,255,.92); max-width: 46ch; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero-note { margin-top: 16px; font-size: 13px; color: rgba(255,255,255,.75); }
+  .hero-banner { border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); background: #dfe6ec; }
+  .hero-banner img { display: block; width: 100%; height: auto; }
+
+  /* Stats strip */
+  .stats { margin-top: -44px; position: relative; z-index: 2; }
+  .stats-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 24px rgba(15,42,74,.10); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 20px 18px; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font-size: 21px; color: var(--navy); line-height: 1.25; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  section.block { padding: 48px 0 8px; }
+  .sec-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
+  .block h2 { font-size: 27px; line-height: 1.3; color: var(--navy); letter-spacing: -.3px; }
+  .lede { color: var(--muted); margin-top: 6px; max-width: 62ch; }
+
+  /* Pricing */
+  .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line-soft); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; }
+  .plan.featured { border-top-color: var(--sage); box-shadow: 0 8px 24px rgba(15,42,74,.10); }
+  .plan-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .plan h3 { font-size: 18px; color: var(--navy); line-height: 1.3; }
+  .plan .dur { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .badge.ok { background: var(--sage-bg); color: var(--sage-dark); }
   .badge.off { background: #fde8e8; color: #9b1c1c; }
-  .badge.ok { background: #def7ec; color: #03543f; }
-  ol.steps { padding-left: 20px; }
-  ol.steps li { margin-bottom: 8px; }
-  .contact a { color: #229ed9; text-decoration: none; font-weight: 700; }
-  ul.tos { padding-left: 20px; font-size: 15px; }
-  ul.tos li { margin-bottom: 6px; }
-  footer { text-align: center; color: #7a8794; font-size: 13px; margin-top: 24px; }
+  .badge.tag { background: var(--blue-soft); color: #146a92; }
+  .plan-price { margin-top: 16px; }
+  .plan-price .amount { font-size: 32px; font-weight: 800; color: var(--navy); letter-spacing: -.5px; line-height: 1.1; }
+  .plan-price .per { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .plan ul { list-style: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .plan ul li { margin-bottom: 6px; padding-left: 20px; position: relative; }
+  .plan ul li::before { content: "\2713"; color: var(--sage); font-weight: 800; position: absolute; left: 0; }
+  .plan .btn { margin-top: auto; width: 100%; padding-top: 11px; padding-bottom: 11px; font-size: 15px; }
+  .plan ul + .btn { margin-top: 18px; }
+  .plan.muted { grid-column: 1 / -1; background: #f8fafc; border-style: dashed; border-top: 4px dashed var(--line-soft); flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .plan.muted .plan-price .amount { color: var(--muted); font-size: 26px; }
+
+  /* Promo */
+  .promo { background: var(--sage-bg); border: 1px solid #cfe3d8; border-left: 5px solid var(--sage); border-radius: 16px; padding: 24px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .promo h2 { font-size: 21px; color: var(--navy); }
+  .promo p { color: var(--muted); margin-top: 4px; }
+  .promo .big { font-size: 18px; font-weight: 800; color: var(--sage-dark); }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .step .num { font-size: 26px; font-weight: 800; color: var(--sage); line-height: 1; }
+  .step h3 { font-size: 16px; color: var(--navy); margin-top: 10px; }
+  .step p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; gap: 14px; }
+  .feature .tick { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: var(--sage-bg); color: var(--sage-dark); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .feature h3 { font-size: 16px; color: var(--navy); }
+  .feature p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+  /* Payment */
+  .pay { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; margin-top: 24px; }
+  .pay h3 { font-size: 19px; color: var(--navy); }
+  .pay p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+  .checklist { list-style: none; background: var(--bg); border-radius: 12px; padding: 16px 18px; font-size: 14px; }
+  .checklist li { margin-bottom: 10px; padding-left: 24px; position: relative; }
+  .checklist li:last-child { margin-bottom: 0; }
+  .checklist li::before { content: "\2713"; color: var(--sage); font-weight: 800; position: absolute; left: 0; }
+
+  /* Contact */
+  .contacts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .contact-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .contact-item span { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .contact-item a, .contact-item b { font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: none; word-break: break-word; }
+  .contact-item a:hover { color: var(--blue-dark); }
+  .contact-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  /* Terms */
+  .terms-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-top: 24px; }
+  .terms-card ul { padding-left: 20px; font-size: 15px; color: var(--muted); }
+  .terms-card li { margin-bottom: 6px; }
+  .terms-card li:last-child { margin-bottom: 0; }
+
+  /* Final CTA */
+  .final-cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-radius: 20px; padding: 36px 24px; text-align: center; color: #fff; margin-top: 48px; }
+  .final-cta h2 { font-size: 25px; color: #fff; }
+  .final-cta p { color: rgba(255,255,255,.88); margin-top: 8px; }
+  .final-cta .btn { margin-top: 20px; }
+
+  footer { text-align: center; color: #7a8794; font-size: 13px; padding: 28px 0 40px; }
+  footer a { color: var(--blue-dark); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero { padding: 40px 0 76px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .pay { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .hero p.lead { font-size: 16px; }
+    .stats-card { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .price-grid, .features, .contacts { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .block h2 { font-size: 23px; }
+    section.block { padding-top: 36px; }
+    .topbar .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .plan.muted { flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
-<header class="hero">
+
+<header class="topbar">
   <div class="wrap">
-    <img src="banner.jpg" alt="Beli GSuite Premium">
-    <h1>Sendy Store</h1>
-    <p>Jual akun GSuite Regular dan Hotmail. Order lewat bot Telegram, bayar QRIS, akun dikirim otomatis setelah pembayaran terkonfirmasi.</p>
-    <a class="cta" href="https://t.me/Bahangarapan_bot">Order di Telegram</a>
+    <a class="brand" href="#">Sendy Store<span>Beli GSuite Premium</span></a>
+    <a class="btn btn-sm" href="https://t.me/Bahangarapan_bot">Order di Telegram</a>
   </div>
 </header>
 
-<div class="wrap">
-  <section>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Beli GSuite Premium</p>
+      <h1>Akun GSuite Premium, <em>dikirim otomatis.</em></h1>
+      <p class="lead">Jual akun GSuite Regular dan Hotmail. Order lewat bot Telegram, bayar QRIS, akun dikirim otomatis setelah pembayaran terkonfirmasi.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://t.me/Bahangarapan_bot">Order di Telegram</a>
+        <a class="btn btn-ghost" href="#harga">Lihat Harga</a>
+      </div>
+      <p class="hero-note">Tanpa kirim bukti bayar &middot; Tanpa konfirmasi admin</p>
+    </div>
+    <div class="hero-banner">
+      <img src="banner.jpg" alt="Beli GSuite Premium">
+    </div>
+  </div>
+</header>
+
+<div class="wrap stats">
+  <div class="stats-card">
+    <div class="stat"><b>1&ndash;4 menit</b><span>akun terkirim setelah bayar</span></div>
+    <div class="stat"><b>Rp200</b><span>harga mulai, per akun</span></div>
+    <div class="stat"><b>Min. 10 akun</b><span>pembelian GSuite Regular</span></div>
+    <div class="stat"><b>QRIS Otomatis</b><span>tanpa kirim bukti bayar</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="harga">
+    <p class="sec-eyebrow">01 &middot; Produk dan Harga</p>
     <h2>Produk dan Harga</h2>
-    <div class="product">
-      <div>
-        <h3>GSuite Regular 1 Hari</h3>
-        <p>Akun Google Workspace aktif 1 hari. Minimal pembelian 10 akun.</p>
-        <span class="badge ok">Tersedia</span>
-      </div>
-      <div class="price">Rp200<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_1d">Pesan</a></div>
-    </div>
-    <div class="product">
-      <div>
-        <h3>GSuite Regular 3 Hari</h3>
-        <p>Akun Google Workspace aktif 3 hari. Minimal pembelian 10 akun.</p>
-        <span class="badge ok">Tersedia</span>
-      </div>
-      <div class="price">Rp470<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_3d">Pesan</a></div>
-    </div>
-    <div class="product">
-      <div>
-        <h3>GSuite Regular 7 Hari</h3>
-        <p>Akun Google Workspace aktif 7 hari. Minimal pembelian 10 akun.</p>
-        <span class="badge ok">Tersedia</span>
-      </div>
-      <div class="price">Rp800<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_7d">Pesan</a></div>
-    </div>
-    <div class="product">
-      <div>
-        <h3>Hotmail / Outlook</h3>
-        <p>Akun Hotmail siap pakai. Minimal pembelian 200 akun.</p>
-        <span class="badge ok">Tersedia</span>
-      </div>
-      <div class="price">Rp1.050<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_hotmail">Pesan</a></div>
-    </div>
-    <div class="product">
-      <div>
-        <h3>GSuite YouTube B 35 Hari</h3>
-        <p>Akun YouTube Premium 35 hari.</p>
+    <p class="lede">Harga per akun, transparan sejak awal. Pilih durasi yang kamu butuhkan, lalu pesan langsung dari bot.</p>
+    <div class="price-grid">
+      <article class="plan">
+        <div class="plan-head">
+          <div>
+            <h3>GSuite Regular 1 Hari</h3>
+            <p class="dur">Akun Google Workspace aktif 1 hari.</p>
+          </div>
+          <span class="badge ok">Tersedia</span>
+        </div>
+        <div class="plan-price"><span class="amount">Rp200</span> <span class="per">per akun</span></div>
+        <ul>
+          <li>Minimal pembelian 10 akun</li>
+          <li>Akun dikirim otomatis setelah bayar</li>
+        </ul>
+        <a class="btn" href="https://t.me/Bahangarapan_bot?start=web_1d">Pesan 1 Hari</a>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head">
+          <div>
+            <h3>GSuite Regular 3 Hari</h3>
+            <p class="dur">Akun Google Workspace aktif 3 hari.</p>
+          </div>
+          <span class="badge ok">Tersedia</span>
+        </div>
+        <div class="plan-price"><span class="amount">Rp470</span> <span class="per">per akun</span></div>
+        <ul>
+          <li>Minimal pembelian 10 akun</li>
+          <li>Akun dikirim otomatis setelah bayar</li>
+        </ul>
+        <a class="btn" href="https://t.me/Bahangarapan_bot?start=web_3d">Pesan 3 Hari</a>
+      </article>
+
+      <article class="plan featured">
+        <div class="plan-head">
+          <div>
+            <h3>GSuite Regular 7 Hari</h3>
+            <p class="dur">Akun Google Workspace aktif 7 hari.</p>
+          </div>
+          <span class="badge tag">Paling lama</span>
+        </div>
+        <div class="plan-price"><span class="amount">Rp800</span> <span class="per">per akun</span></div>
+        <ul>
+          <li>Minimal pembelian 10 akun</li>
+          <li>Akun dikirim otomatis setelah bayar</li>
+        </ul>
+        <a class="btn" href="https://t.me/Bahangarapan_bot?start=web_7d">Pesan 7 Hari</a>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head">
+          <div>
+            <h3>Hotmail / Outlook</h3>
+            <p class="dur">Akun Hotmail siap pakai.</p>
+          </div>
+          <span class="badge ok">Tersedia</span>
+        </div>
+        <div class="plan-price"><span class="amount">Rp1.050</span> <span class="per">per akun</span></div>
+        <ul>
+          <li>Minimal pembelian 200 akun</li>
+          <li>Akun dikirim otomatis setelah bayar</li>
+        </ul>
+        <a class="btn" href="https://t.me/Bahangarapan_bot?start=web_hotmail">Pesan Hotmail</a>
+      </article>
+
+      <article class="plan muted">
+        <div>
+          <h3>GSuite YouTube B 35 Hari</h3>
+          <p class="dur">Akun YouTube Premium 35 hari.</p>
+        </div>
+        <div class="plan-price"><span class="amount">&ndash;</span> <span class="per">belum dijual</span></div>
         <span class="badge off">Maintenance</span>
-      </div>
-      <div class="price">-<small>belum dijual</small></div>
+      </article>
     </div>
   </section>
 
-  <section>
-    <h2>🔥 Promo Pengguna Baru</h2>
-    <p>Khusus pengguna baru, harga khusus untuk 10 akun GSuite Regular 1 Hari, sekali saja per pengguna:</p>
-    <ul class="tos">
-      <li>GSuite Regular 1 Hari: <strong>Rp190</strong> per akun</li>
-    </ul>
-    <a class="cta" href="https://t.me/Bahangarapan_bot">Klaim Promo di Bot</a>
+  <section class="block">
+    <div class="promo">
+      <div>
+        <p class="sec-eyebrow">Promo Pengguna Baru</p>
+        <h2>Harga khusus untuk pengguna baru</h2>
+        <p>Khusus pengguna baru, harga khusus untuk 10 akun GSuite Regular 1 Hari, sekali saja per pengguna: <span class="big">Rp190 per akun</span></p>
+      </div>
+      <a class="btn btn-sage" href="https://t.me/Bahangarapan_bot">Klaim Promo di Bot</a>
+    </div>
   </section>
 
-  <section>
+  <section class="block">
+    <p class="sec-eyebrow">02 &middot; Cara Order</p>
     <h2>Cara Order</h2>
-    <ol class="steps">
-      <li>Buka bot Telegram <a href="https://t.me/Bahangarapan_bot">@Bahangarapan_bot</a> lalu ketik /start.</li>
-      <li>Tekan Order, pilih produk dan jumlah akun.</li>
-      <li>Bayar sesuai total dengan scan kode QRIS yang tampil di bot.</li>
-      <li>Akun dikirim otomatis setelah pembayaran terkonfirmasi, biasanya dalam 1 sampai 4 menit.</li>
-    </ol>
+    <p class="lede">Empat langkah, tanpa ribet. Semua lewat bot Telegram.</p>
+    <div class="steps">
+      <div class="step">
+        <p class="num">01</p>
+        <h3>Buka bot Telegram</h3>
+        <p>Buka bot Telegram <a href="https://t.me/Bahangarapan_bot">@Bahangarapan_bot</a> lalu ketik /start.</p>
+      </div>
+      <div class="step">
+        <p class="num">02</p>
+        <h3>Pilih produk</h3>
+        <p>Tekan Order, pilih produk dan jumlah akun.</p>
+      </div>
+      <div class="step">
+        <p class="num">03</p>
+        <h3>Bayar QRIS</h3>
+        <p>Bayar sesuai total dengan scan kode QRIS yang tampil di bot.</p>
+      </div>
+      <div class="step">
+        <p class="num">04</p>
+        <h3>Akun terkirim</h3>
+        <p>Akun dikirim otomatis setelah pembayaran terkonfirmasi, biasanya dalam 1 sampai 4 menit.</p>
+      </div>
+    </div>
   </section>
 
-  <section>
+  <section class="block">
+    <p class="sec-eyebrow">03 &middot; Kenapa Sendy Store</p>
+    <h2>Order tenang, prosesnya jelas</h2>
+    <div class="features">
+      <div class="feature">
+        <span class="tick">&#10003;</span>
+        <div><h3>Akun dikirim otomatis</h3><p>Setelah pembayaran terkonfirmasi, akun langsung dikirim bot, biasanya dalam 1 sampai 4 menit.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">&#10003;</span>
+        <div><h3>QRIS Otomatis</h3><p>Pembayaran terkonfirmasi otomatis, tanpa perlu kirim bukti bayar dan tanpa konfirmasi admin.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">&#10003;</span>
+        <div><h3>Stok dicek sebelum bayar</h3><p>Kalau stok atau saldo supplier sedang kurang, order tidak bisa dibuat dan pembeli akan dikabari sebelum bayar.</p></div>
+      </div>
+      <div class="feature">
+        <span class="tick">&#10003;</span>
+        <div><h3>Komplain langsung ke admin</h3><p>Ada kendala? Komplain langsung chat admin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="sec-eyebrow">04 &middot; Pembayaran</p>
     <h2>Pembayaran</h2>
-    <p>Pembayaran memakai QRIS Otomatis. Pembayaran terkonfirmasi otomatis, tanpa perlu kirim bukti bayar dan tanpa konfirmasi admin. Kalau stok atau saldo supplier sedang kurang, order tidak bisa dibuat dan pembeli akan dikabari sebelum bayar.</p>
+    <div class="pay">
+      <div>
+        <h3>QRIS Otomatis</h3>
+        <p>Pembayaran memakai QRIS Otomatis. Pembayaran terkonfirmasi otomatis, tanpa perlu kirim bukti bayar dan tanpa konfirmasi admin. Kalau stok atau saldo supplier sedang kurang, order tidak bisa dibuat dan pembeli akan dikabari sebelum bayar.</p>
+      </div>
+      <ul class="checklist">
+        <li>Bayar dengan scan kode QRIS di bot</li>
+        <li>Konfirmasi otomatis, tanpa kirim bukti bayar</li>
+        <li>Tanpa konfirmasi admin</li>
+        <li>Stok dicek dulu sebelum bayar</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="contact">
+  <section class="block">
+    <p class="sec-eyebrow">05 &middot; Kontak</p>
     <h2>Kontak</h2>
-    <p>Bot order: <a href="https://t.me/Bahangarapan_bot">@Bahangarapan_bot</a></p>
-    <p>Admin: <a href="https://t.me/Sennn_67">@Sennn_67</a></p>
-    <p>Email: <a href="mailto:sendycrypto67@gmail.com">sendycrypto67@gmail.com</a></p>
-    <p>Telepon / WhatsApp: <a href="https://wa.me/6281324702456">+62 813-2470-2456</a></p>
-    <p>Alamat usaha: Jl. H. Ung No.259, Utan Panjang, Kemayoran, Jakarta Pusat 10650</p>
-    <p>Komplain langsung chat admin. Detail kontak ada di <a href="contact.html">halaman kontak</a>.</p>
+    <div class="contacts">
+      <div class="contact-item"><span>Bot order</span><a href="https://t.me/Bahangarapan_bot">@Bahangarapan_bot</a></div>
+      <div class="contact-item"><span>Admin</span><a href="https://t.me/Sennn_67">@Sennn_67</a></div>
+      <div class="contact-item"><span>Email</span><a href="mailto:sendycrypto67@gmail.com">sendycrypto67@gmail.com</a></div>
+      <div class="contact-item"><span>Telepon / WhatsApp</span><a href="https://wa.me/6281324702456">+62 813-2470-2456</a></div>
+      <div class="contact-item"><span>Alamat usaha</span><b>Jl. H. Ung No.259, Utan Panjang, Kemayoran, Jakarta Pusat 10650</b></div>
+      <div class="contact-item"><span>Komplain</span><b>Chat admin langsung</b></div>
+    </div>
+    <p class="contact-note">Komplain langsung chat admin. Detail kontak ada di <a href="contact.html">halaman kontak</a>.</p>
   </section>
 
-  <section>
+  <section class="block">
+    <p class="sec-eyebrow">06 &middot; Syarat dan Ketentuan</p>
     <h2>Syarat dan Ketentuan</h2>
-    <ul class="tos">
-      <li>Harga per akun, minimal pembelian 10 akun untuk GSuite Regular dan 200 akun untuk Hotmail.</li>
-      <li>Akun dikirim otomatis setelah pembayaran terkonfirmasi.</li>
-      <li>Akun yang sudah dikirim dan dipakai tidak bisa dikembalikan.</li>
-      <li>Stok mengikuti ketersediaan supplier dan bisa habis sewaktu-waktu.</li>
-    </ul>
+    <div class="terms-card">
+      <ul>
+        <li>Harga per akun, minimal pembelian 10 akun untuk GSuite Regular dan 200 akun untuk Hotmail.</li>
+        <li>Akun dikirim otomatis setelah pembayaran terkonfirmasi.</li>
+        <li>Akun yang sudah dikirim dan dipakai tidak bisa dikembalikan.</li>
+        <li>Stok mengikuti ketersediaan supplier dan bisa habis sewaktu-waktu.</li>
+      </ul>
+    </div>
   </section>
+
+  <div class="final-cta">
+    <h2>Siap order GSuite Premium?</h2>
+    <p>Buka bot Telegram, pilih produk, bayar QRIS, akun langsung dikirim.</p>
+    <a class="btn" href="https://t.me/Bahangarapan_bot">Order di Telegram</a>
+  </div>
 
   <footer>
     <a href="faq.html">FAQ</a> &middot;
@@ -141,6 +400,6 @@
     <a href="contact.html">Kontak</a><br>
     Sendy Store &copy; 2026 - Beli GSuite Premium
   </footer>
-</div>
+</main>
 </body>
 </html>
