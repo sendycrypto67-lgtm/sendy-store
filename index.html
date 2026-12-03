@@ -15,6 +15,7 @@
   header.hero p { opacity: .9; margin-top: 6px; font-size: 15px; }
   .cta { display: inline-block; margin-top: 16px; background: #229ed9; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; font-size: 16px; }
   .cta:hover { background: #1b8ac0; }
+  .order-btn { margin-top: 10px; padding: 8px 20px; font-size: 14px; }
   section { background: #fff; border-radius: 12px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
   h2 { font-size: 20px; margin-bottom: 12px; }
   .product { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
@@ -39,7 +40,7 @@
   <div class="wrap">
     <img src="banner.jpg" alt="Beli GSuite Premium">
     <h1>Sendy Store</h1>
-    <p>Jual akun GSuite Regular dan Hotmail. Order lewat bot Telegram, bayar QRIS, akun dikirim otomatis setelah konfirmasi admin.</p>
+    <p>Jual akun GSuite Regular dan Hotmail. Order lewat bot Telegram, bayar QRIS, akun dikirim otomatis setelah pembayaran terkonfirmasi.</p>
     <a class="cta" href="https://t.me/Bahangarapan_bot">Order di Telegram</a>
   </div>
 </header>
@@ -53,7 +54,7 @@
         <p>Akun Google Workspace aktif 1 hari. Minimal pembelian 10 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp200<small>per akun</small></div>
+      <div class="price">Rp200<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_1d">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -61,7 +62,7 @@
         <p>Akun Google Workspace aktif 3 hari. Minimal pembelian 10 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp400<small>per akun</small></div>
+      <div class="price">Rp470<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_3d">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -69,7 +70,7 @@
         <p>Akun Google Workspace aktif 7 hari. Minimal pembelian 10 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp600<small>per akun</small></div>
+      <div class="price">Rp800<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_7d">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -77,7 +78,7 @@
         <p>Akun Hotmail siap pakai. Minimal pembelian 200 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp1.000<small>per akun</small></div>
+      <div class="price">Rp1.050<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_hotmail">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -94,15 +95,14 @@
     <ol class="steps">
       <li>Buka bot Telegram <a href="https://t.me/Bahangarapan_bot">@Bahangarapan_bot</a> lalu ketik /start.</li>
       <li>Tekan Order, pilih produk dan jumlah akun.</li>
-      <li>Bayar sesuai total dengan scan kode QRIS yang tampil.</li>
-      <li>Kirim screenshot bukti bayar di chat bot.</li>
-      <li>Admin konfirmasi, akun langsung dikirim otomatis oleh bot.</li>
+      <li>Bayar sesuai total dengan scan kode QRIS yang tampil di bot.</li>
+      <li>Akun dikirim otomatis setelah pembayaran terkonfirmasi, biasanya dalam 1 sampai 4 menit.</li>
     </ol>
   </section>
 
   <section>
     <h2>Pembayaran</h2>
-    <p>Pembayaran memakai QRIS. Setiap pesanan dicek manual oleh admin sebelum akun dibuat, jadi pastikan saldo dan stok tersedia saat order. Kalau saldo supplier sedang kurang, order tidak bisa dibuat dan pembeli akan dikabari.</p>
+    <p>Pembayaran memakai QRIS Otomatis. Pembayaran terkonfirmasi otomatis, tanpa perlu kirim bukti bayar dan tanpa konfirmasi admin. Kalau stok atau saldo supplier sedang kurang, order tidak bisa dibuat dan pembeli akan dikabari sebelum bayar.</p>
   </section>
 
   <section class="contact">
@@ -112,15 +112,15 @@
     <p>Email: <a href="mailto:sendycrypto67@gmail.com">sendycrypto67@gmail.com</a></p>
     <p>Telepon / WhatsApp: <a href="https://wa.me/6281324702456">+62 813-2470-2456</a></p>
     <p>Alamat usaha: Jl. H. Ung No.259, Utan Panjang, Kemayoran, Jakarta Pusat 10650</p>
-    <p>Komplain atau klaim garansi langsung chat admin. Detail kontak ada di <a href="contact.html">halaman kontak</a>.</p>
+    <p>Komplain langsung chat admin. Detail kontak ada di <a href="contact.html">halaman kontak</a>.</p>
   </section>
 
   <section>
     <h2>Syarat dan Ketentuan</h2>
     <ul class="tos">
       <li>Harga per akun, minimal pembelian 10 akun untuk GSuite Regular dan 200 akun untuk Hotmail.</li>
-      <li>Akun dikirim setelah pembayaran dikonfirmasi admin.</li>
-      <li>Akun yang sudah dikirim dan dipakai tidak bisa dikembalikan, kecuali ada masalah login dan klaim garansi ke admin.</li>
+      <li>Akun dikirim otomatis setelah pembayaran terkonfirmasi.</li>
+      <li>Akun yang sudah dikirim dan dipakai tidak bisa dikembalikan.</li>
       <li>Stok mengikuti ketersediaan supplier dan bisa habis sewaktu-waktu.</li>
     </ul>
   </section>
