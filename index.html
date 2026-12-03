@@ -142,6 +142,26 @@
   footer a { color: var(--blue-dark); text-decoration: none; font-weight: 600; }
   footer a:hover { text-decoration: underline; }
 
+
+  /* Order form */
+  .order-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 24px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .field select { width: 100%; padding: 12px 14px; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .field select:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .promo-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .promo-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sage); }
+  .summary { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 20px; align-self: start; }
+  .summary h3 { font-size: 17px; color: var(--navy); margin-bottom: 12px; }
+  .summary dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .summary dl dt { color: var(--muted); }
+  .summary dl dd { font-weight: 700; color: var(--navy); text-align: right; }
+  .summary dl .total { border-bottom: 0; padding-top: 12px; }
+  .summary dl .total dd { font-size: 20px; color: var(--sage-dark); }
+  .summary .btn { width: 100%; margin-top: 16px; }
+  .summary-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  @media (max-width: 900px) { .order-card { grid-template-columns: 1fr; } }
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; gap: 28px; }
     .hero { padding: 40px 0 76px; }
@@ -281,6 +301,43 @@
     </div>
   </section>
 
+  <section class="block" id="order">
+    <p class="sec-eyebrow">Order dari Website</p>
+    <h2>Pesan langsung dari website</h2>
+    <p class="lede">Pilih produk dan jumlah, total dihitung otomatis. QRIS muncul di bot Telegram setelah kamu lanjut order.</p>
+    <div class="order-card">
+      <form id="orderForm" action="#" onsubmit="return false;">
+        <div class="field">
+          <label for="fProduct">Produk</label>
+          <select id="fProduct">
+            <option value="regular_1d">GSuite Regular 1 Hari &mdash; Rp200/akun</option>
+            <option value="regular_3d">GSuite Regular 3 Hari &mdash; Rp470/akun</option>
+            <option value="regular_7d">GSuite Regular 7 Hari &mdash; Rp800/akun</option>
+            <option value="hotmail">Hotmail / Outlook &mdash; Rp1.050/akun</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fQty">Jumlah akun</label>
+          <select id="fQty"></select>
+          <p class="hint" id="qtyHint"></p>
+        </div>
+        <label class="promo-check"><input type="checkbox" id="fPromo"> Saya pengguna baru (belum pernah order selesai)</label>
+        <p class="hint" id="promoHint"></p>
+      </form>
+      <aside class="summary" aria-live="polite">
+        <h3>Ringkasan Order</h3>
+        <dl>
+          <div><dt>Produk</dt><dd id="sProduct">&mdash;</dd></div>
+          <div><dt>Jumlah</dt><dd id="sQty">&mdash;</dd></div>
+          <div><dt>Harga per akun</dt><dd id="sUnit">&mdash;</dd></div>
+          <div class="total"><dt>Total harga akun</dt><dd id="sTotal">&mdash;</dd></div>
+        </dl>
+        <a class="btn" id="orderBtn" href="https://t.me/Bahangarapan_bot?start=web_1d">Lanjut Order di Telegram</a>
+        <p class="summary-note" id="sNote"></p>
+      </aside>
+    </div>
+  </section>
+
   <section class="block">
     <div class="promo">
       <div>
@@ -401,5 +458,62 @@
     Sendy Store &copy; 2026 - Beli GSuite Premium
   </footer>
 </main>
+
+<script>
+(function () {
+  var PRODUCTS = {
+    regular_1d: { name: "GSuite Regular 1 Hari", price: 200, start: "web_1d", qtys: [10, 20, 50, 100, 200, 300, 500], minNote: "Minimal pembelian 10 akun." },
+    regular_3d: { name: "GSuite Regular 3 Hari", price: 470, start: "web_3d", qtys: [20, 50, 100, 200, 300, 500], minNote: "Jumlah terkecil untuk 3 Hari adalah 20 akun." },
+    regular_7d: { name: "GSuite Regular 7 Hari", price: 800, start: "web_7d", qtys: [20, 50, 100, 200, 300, 500], minNote: "Jumlah terkecil untuk 7 Hari adalah 20 akun." },
+    hotmail: { name: "Hotmail / Outlook", price: 1050, start: "web_hotmail", qtys: [200, 500], minNote: "Minimal pembelian 200 akun." }
+  };
+  var PROMO_PRICE = 190;
+  function rp(n) { return "Rp" + n.toLocaleString("id-ID"); }
+  var fProduct = document.getElementById("fProduct");
+  var fQty = document.getElementById("fQty");
+  var fPromo = document.getElementById("fPromo");
+  var qtyHint = document.getElementById("qtyHint");
+  var promoHint = document.getElementById("promoHint");
+  function rebuildQty(keep) {
+    var p = PRODUCTS[fProduct.value];
+    var prev = keep ? parseInt(fQty.value, 10) : NaN;
+    fQty.innerHTML = "";
+    p.qtys.forEach(function (q) {
+      var o = document.createElement("option");
+      o.value = q;
+      o.textContent = q + " akun" + (q === 10 && fProduct.value === "regular_1d" ? " (promo pengguna baru)" : "");
+      fQty.appendChild(o);
+    });
+    fQty.value = p.qtys.indexOf(prev) !== -1 ? String(prev) : String(p.qtys[0]);
+    qtyHint.textContent = p.minNote;
+  }
+  function update() {
+    var p = PRODUCTS[fProduct.value];
+    var qty = parseInt(fQty.value, 10);
+    var promoOn = fProduct.value === "regular_1d" && qty === 10 && fPromo.checked;
+    var unit = promoOn ? PROMO_PRICE : p.price;
+    document.getElementById("sProduct").textContent = p.name;
+    document.getElementById("sQty").textContent = qty + " akun";
+    document.getElementById("sUnit").textContent = rp(unit) + (promoOn ? " (promo)" : "");
+    document.getElementById("sTotal").textContent = rp(unit * qty);
+    document.getElementById("orderBtn").href = "https://t.me/Bahangarapan_bot?start=" + p.start;
+    if (fPromo.checked && promoOn) {
+      promoHint.textContent = "Promo pengguna baru aktif: Rp190 per akun. Harga promo final ditentukan bot, hanya untuk pengguna baru yang belum pernah order selesai.";
+    } else if (fPromo.checked) {
+      promoHint.textContent = "Promo hanya berlaku untuk 10 akun GSuite Regular 1 Hari.";
+    } else if (fProduct.value === "regular_1d" && qty === 10) {
+      promoHint.textContent = "Pengguna baru? Centang kotak di atas untuk harga promo Rp190 per akun.";
+    } else {
+      promoHint.textContent = "";
+    }
+    document.getElementById("sNote").textContent = "Di bot, pilih jumlah " + qty + " akun, lalu tekan Bayar. QRIS muncul di bot, dan total bayar final (termasuk biaya layanan) terlihat di sana.";
+  }
+  fProduct.addEventListener("change", function () { rebuildQty(false); update(); });
+  fQty.addEventListener("change", update);
+  fPromo.addEventListener("change", update);
+  rebuildQty(false);
+  update();
+})();
+</script>
 </body>
 </html>
