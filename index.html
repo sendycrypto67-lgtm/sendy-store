@@ -54,7 +54,7 @@
         <p>Akun GSuite X Payment. Pre-order, akun dikirim begitu siap. Minimal pembelian 20 akun.</p>
         <span class="badge ok">Pre-Order</span>
       </div>
-      <div class="price"><span id="gxp-price"><s>Rp1.500</s> Rp1.350</span><small id="gxp-note">per akun (hemat 10%, Jumat-Minggu)</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_gxp">Pesan</a></div>
+      <div class="price"><span id="gxp-price"><s>Rp1.580</s> Rp1.350</span><small id="gxp-note">per akun (hemat 15%, Jumat-Minggu)</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_gxp">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -62,7 +62,7 @@
         <p>Akun Google Workspace aktif 1 hari. Minimal pembelian 10 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp200<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_1d">Pesan</a></div>
+      <div class="price">Rp240<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_1d">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -70,7 +70,7 @@
         <p>Akun Google Workspace aktif 3 hari. Minimal pembelian 10 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp470<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_3d">Pesan</a></div>
+      <div class="price">Rp560<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_3d">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -78,7 +78,7 @@
         <p>Akun Google Workspace aktif 7 hari. Minimal pembelian 10 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp800<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_7d">Pesan</a></div>
+      <div class="price">Rp870<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_7d">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -86,7 +86,7 @@
         <p>Akun Hotmail siap pakai. Minimal pembelian 200 akun.</p>
         <span class="badge ok">Tersedia</span>
       </div>
-      <div class="price">Rp1.050<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_hotmail">Pesan</a></div>
+      <div class="price">Rp1.270<small>per akun</small><a class="cta order-btn" href="https://t.me/Bahangarapan_bot?start=web_hotmail">Pesan</a></div>
     </div>
     <div class="product">
       <div>
@@ -104,7 +104,7 @@
     <ul class="tos">
       <li>GSuite Regular 1 Hari: <strong>Rp190</strong> per akun</li>
     </ul>
-    <p>GSuite X Payment GPY: hemat 10% setiap Jumat, Sabtu, Minggu.</p>
+    <p>GSuite X Payment GPY: hemat 15% setiap Jumat, Sabtu, Minggu.</p>
     <a class="cta" href="https://t.me/Bahangarapan_bot">Klaim Promo di Bot</a>
   </section>
 
@@ -152,8 +152,8 @@
   </footer>
 </div>
 <script>
-// Harga GXP ikut hari WIB (Sendy 5 Des 2026): promo Rp1.350
-// (hemat 10%) Jumat-Minggu, list Rp1.500 Senin-Kamis.
+// Harga GXP ikut hari WIB (Sendy 5 Des 2026; list baru 6 Des 2026): promo Rp1.350
+// (hemat 15%) Jumat-Minggu, list Rp1.580 Senin-Kamis.
 (function () {
   var now = new Date();
   var wib = new Date(now.getTime() + (now.getTimezoneOffset() + 420) * 60000);
@@ -162,10 +162,10 @@
   var price = document.getElementById("gxp-price");
   var note = document.getElementById("gxp-note");
   if (price) {
-    price.innerHTML = promo ? "<s>Rp1.500</s> Rp1.350" : "Rp1.500";
+    price.innerHTML = promo ? "<s>Rp1.580</s> Rp1.350" : "Rp1.580";
   }
   if (note) {
-    note.textContent = promo ? "per akun (hemat 10%, Jumat-Minggu)" : "per akun";
+    note.textContent = promo ? "per akun (hemat 15%, Jumat-Minggu)" : "per akun";
   }
 })();
 </script>
